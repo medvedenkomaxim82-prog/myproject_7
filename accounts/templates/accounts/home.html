@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Головна</title>
+    <link rel="stylesheet" href="{% static 'accounts/forms.css' %}">
+</head>
+<body>
+    <h1>Вітаємо у нашому магазині!</h1>
+    <p>
+        <a href="{% url 'register' %}">Реєстрація</a> |
+        <a href="{% url 'login' %}">Вхід</a> |
+        <a href="{% url 'products' %}">Переглянути товари</a> |
+        <a href="{% url 'admin_register' %}">Реєстрація адміністратора</a>
+    </p>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Додати товар</title>
+    <link rel="stylesheet" href="{% static 'accounts/forms.css' %}">
+</head>
+<body>
+    <h1>Додати новий товар</h1>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Додати товар</button>
+    </form>
+    <p><a href="{% url 'products' %}">← Повернутись до товарів</a></p>
+    {% for message in messages %}
+        <p style="color:green;">{{ message }}</p>
+    {% endfor %}
+</body>
+</html>

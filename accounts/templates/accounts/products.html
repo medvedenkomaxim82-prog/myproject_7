@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Наші товари</title>
+    <link rel="stylesheet" href="{% static 'accounts/forms.css' %}">
+</head>
+<body>
+    <h1>Каталог товарів</h1>
+
+    <p>
+        <a href="{% url 'home' %}">Головна</a> |
+        <a href="{% url 'logout' %}">Вийти</a> |
+        <a href="{% url 'add_product' %}">Додати товар (для адміна)</a>
+    </p>
+
+    <div class="products">
+        {% for product in products %}
+        <div class="card">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" width="180" height="140"><br>
+            {% endif %}
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description }}</p>
+            <strong>{{ product.price }} ₴</strong>
+        </div>
+        {% empty %}
+        <p>Поки що немає товарів 😔</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
